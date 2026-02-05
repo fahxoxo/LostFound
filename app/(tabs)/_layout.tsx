@@ -1,35 +1,68 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from "expo-router";
+import React from "react";
+import { StyleSheet } from "react-native";
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        headerShown: true,
+        tabBarStyle: styles.tabBar,
+        tabBarLabelStyle: styles.tabBarLabel,
+        tabBarActiveTintColor: "#007AFF",
+        tabBarInactiveTintColor: "#999",
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "หน้าหลัก",
+          tabBarLabel: "หน้าหลัก",
+          tabBarIcon: ({ color }) => (
+            <Text style={{ color, fontSize: 20 }}>🏠</Text>
+          ),
+          headerTitle: "Lost & Found",
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="map"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "แผนที่",
+          tabBarLabel: "แผนที่",
+          tabBarIcon: ({ color }) => (
+            <Text style={{ color, fontSize: 20 }}>🗺️</Text>
+          ),
+          headerTitle: "ดูแผนที่",
+        }}
+      />
+      <Tabs.Screen
+        name="add"
+        options={{
+          title: "โพสต์",
+          tabBarLabel: "โพสต์",
+          tabBarIcon: ({ color }) => (
+            <Text style={{ color, fontSize: 20 }}>➕</Text>
+          ),
+          headerTitle: "โพสต์ของหาย",
         }}
       />
     </Tabs>
   );
 }
+
+import { Text } from "react-native";
+
+const styles = StyleSheet.create({
+  tabBar: {
+    height: 60,
+    paddingBottom: 8,
+    paddingTop: 8,
+    backgroundColor: "#fff",
+    borderTopWidth: 1,
+    borderTopColor: "#e0e0e0",
+  },
+  tabBarLabel: {
+    fontSize: 12,
+    marginTop: 4,
+  },
+});

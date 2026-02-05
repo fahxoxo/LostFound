@@ -1,22 +1,195 @@
-# Welcome to your Expo app 👋
+# 🔍 Lost & Found Application
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+แอปพลิเคชัน Lost & Found ง่ายๆ สำหรับโพสต์ของหายและให้คนที่อยู่ในบริเวณนั้นช่วยหา
 
-## Get started
+## ✨ ฟีเจอร์หลัก
 
-1. Install dependencies
+### 📍 ระบบ Navigation + หน้าหลัก
 
-   ```bash
-   npm install
-   ```
+- **Tab Navigation**: นำทางง่ายระหว่างหน้าหลัก, แผนที่, และหน้าโพสต์
+- **Home Screen**: แสดงรายการของหายทั้งหมดในรูปแบบ FlatList
+- **Dynamic Routing**: นำทางไปที่รายละเอียดของรายการแต่ละชิ้น
 
-2. Start the app
+### 📋 FlatList
 
-   ```bash
-   npx expo start
-   ```
+- แสดงรายการของหายทั้งหมดที่บันทึกไว้
+- สามารถ Refresh เพื่อโหลดข้อมูลใหม่
+- แต่ละรายการแสดงชื่อ, รายละเอียด, หมวดหมู่ วันที่ และสถานะ
 
-In the output, you'll find options to open the app in a
+### 🌍 GPS / Map
+
+- ใช้ GPS เพื่อระบุตำแหน่งของเจอของหาย
+- แสดงแผนที่พร้อมเครื่องหมายตำแหน่งของแต่ละรายการ
+- สามารถคลิกเพื่อดูรายละเอียดและนำทางด้วย Google Maps
+
+### 💾 AsyncStorage
+
+- เก็บรายการของหายไว้ในเครื่องทั้งหมด
+- ข้อมูลไม่หายไปแม้ปิดแอพ
+- รองรับการบันทึก, อัปเดต, ลบ รายการ
+
+### 📡 Fetch API
+
+- สร้างฟังก์ชัน mock API สำหรับการดึงข้อมูลในอนาคต
+- สามารถเชื่อมต่อกับ Backend จริงได้ง่าย
+- ตัวอย่างสำหรับการค้นหารายการใกล้เคียงตามระยะทาง
+
+## 📁 โครงสร้างโปรเจค
+
+```
+app/
+├── _layout.tsx              # Root navigation
+├── (tabs)/                  # Tab navigation group
+│   ├── _layout.tsx          # Tab configurations
+│   ├── index.tsx            # Home page with FlatList
+│   ├── add.tsx              # Form to post lost items
+│   └── map.tsx              # Map view
+├── item/
+│   └── [id].tsx             # Item detail page
+components/
+├── ItemCard.tsx             # UI component for list items
+└── MapView.tsx              # Map component
+utils/
+├── storage.ts               # AsyncStorage operations
+├── api.ts                   # API calls & mock data
+└── location.ts              # GPS & location operations
+types/
+└── index.ts                 # TypeScript interfaces
+```
+
+## 🚀 เริ่มต้นใช้งาน
+
+### 1. ติดตั้ง Dependencies
+
+```bash
+npm install
+```
+
+### 2. เชื่อมต่อ Location Permissions
+
+ก่อนใช้ GPS, ต้องมีการอนุญาตสถานที่:
+
+- iOS: ต้องตั้งค่าใน `app.json` และขออนุญาต
+- Android: ต้องตั้งค่า permissions ใน `app.json`
+
+### 3. เริ่มต้น Dev Server
+
+```bash
+npm start
+```
+
+แล้วเลือก:
+
+- `i` สำหรับ iOS Simulator
+- `a` สำหรับ Android Emulator
+- `w` สำหรับ Web Browser
+
+## 📖 วิธีใช้งาน
+
+### หน้าหลัก (Home)
+
+- ดูรายชื่อเมนูของหายทั้งหมด
+- สไลด์เพื่อลบรายการ
+- แตะเพื่อดูรายละเอียด
+
+### แผนที่ (Map)
+
+- แสดงตำแหน่งทั้งหมดบนแผนที่
+- จุดแดง = ของหาย, จุดเขียว = พบแล้ว
+- แตะจุดเพื่อดูรายละเอียดและนำทาง
+
+### โพสต์ (Add)
+
+- กรอกชื่อและรายละเอียดของสิ่งของ
+- เลือกหมวดหมู่
+- ระบุสถานะ (หายไป / พบแล้ว)
+- ระบบจะอัพโหลดตำแหน่ง GPS โดยอัตโนมัติ
+- คลิก "โพสต์" เพื่อบันทึก
+
+### รายละเอียดรายการ (Item Detail)
+
+- ดูแผนที่ตำแหน่ง
+- ดูข้อมูลทั้งหมด
+- คลิก "ดูแผนที่" เพื่อนำทางด้วย Google Maps
+- คลิก "แชร์ใน WhatsApp" เพื่อแชร์กับคน
+
+## 🛠️ เทคโนโลยีที่ใช้
+
+- **React Native**: Framework สำหรับสร้าง Mobile App
+- **Expo**: Build tool และ development environment
+- **Expo Router**: Navigation module
+- **TypeScript**: Type-safe JavaScript
+- **AsyncStorage**: Local data storage
+- **Expo Location**: GPS functionality
+- **React Native Maps**: Map integration
+- **Expo Haptics**: Haptic feedback
+
+## 📝 ตัวอย่างข้อมูล
+
+แอปมีข้อมูลตัวอย่างอยู่แล้ว:
+
+1. โทรศัพท์มือถือ iPhone สีดำ (Bangkok coordinates)
+2. กระเป๋าสีน้ำเงินขนาดกลาง (Bangkok coordinates)
+
+สามารถลบและเพิ่มรายการใหม่ได้ตามต้องการ
+
+## 🔧 ข้อมูลเพิ่มเติม
+
+### AsyncStorage
+
+ข้อมูลเก็บไว้ใน key `@lost_found_items` เป็น JSON array
+
+### Location Permissions
+
+- ต้องขออนุญาติสำหรับเข้าถึง GPS
+- iOS: "Allow Once" หรือ "Always"
+- Android: Allow when using app
+
+### Map API
+
+- ใช้ Google Maps API สำหรับนำทาง
+- ต้องตั้ง API key สำหรับการใช้งานจริง
+
+## 📱 Permissions ที่ต้อง (app.json)
+
+```json
+{
+  "plugins": [
+    [
+      "expo-location",
+      {
+        "locationAlwaysAndWhenInUsePermission": "Allow"
+      }
+    ]
+  ]
+}
+```
+
+## 🐛 Troubleshooting
+
+### GPS ไม่ทำงาน
+
+- ตรวจสอบว่ามีการอนุญาติตำแหน่ง
+- ลองรีเซ็ตแอป
+- ตรวจสอบว่า GPS ของอุปกรณ์เปิด
+
+### Map ไม่แสดง
+
+- ตรวจสอบ React Native Maps installation
+- ต้องตั้ง Google Maps API key
+
+### AsyncStorage ไม่บันทึก
+
+- ตรวจสอบ AsyncStorage installation
+- ลองเมธอด `getItem` และ `setItem` ในสคริป
+
+## 📄 License
+
+MIT
+
+## 👤 Author
+
+Created with ❤️ for Lost & Found lovers
 
 - [development build](https://docs.expo.dev/develop/development-builds/introduction/)
 - [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
